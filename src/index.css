@@ -45,22 +45,22 @@ body,
 }
 
 @media print {
-  /* Force hide app chrome, headers, navs, action bars, floating widgets, and buttons */
+  /* 1. Hide Chrome headers, footers, navigation, buttons, toasts, and non-printable elements */
   header,
   nav,
   footer,
+  aside,
   button,
-  .print\:hidden,
   .no-print,
   .print-hide,
+  .print\:hidden,
   .bottom-nav,
   .fixed.bottom-20,
   div[role="navigation"] {
     display: none !important;
-    visibility: hidden !important;
   }
 
-  /* Reset root structural containers for printing so height/overflow never clip pages */
+  /* 2. Reset html, body, and root wrapper for standard clean print flow */
   html,
   body,
   #root,
@@ -73,35 +73,40 @@ body,
     max-height: none !important;
     overflow: visible !important;
     position: static !important;
-    display: block !important;
     margin: 0 !important;
     padding: 0 !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    filter: none !important;
-    backdrop-filter: none !important;
-    transform: none !important;
-    box-shadow: none !important;
+    width: 100% !important;
+    display: block !important;
   }
 
-  /* Flatten modal overlays and fixed wrappers during print */
-  div.fixed,
-  div.sticky,
-  div.absolute {
+  /* 3. Reset fixed modal overlays during print so they don't clip, obscure, or wrap in dark backdrops */
+  div.fixed {
     position: static !important;
-    background: #ffffff !important;
+    background: transparent !important;
     padding: 0 !important;
     margin: 0 !important;
     overflow: visible !important;
-    max-height: none !important;
     height: auto !important;
+    max-height: none !important;
     width: 100% !important;
     box-shadow: none !important;
     border: none !important;
     backdrop-filter: none !important;
+    display: block !important;
   }
 
-  /* Make printable document containers full width, static, and un-clipped */
+  /* 4. Un-clip scroll containers */
+  div.overflow-y-auto,
+  div.overflow-hidden,
+  div.flex-col,
+  div.max-h-\[90vh\],
+  div.max-h-\[92vh\] {
+    overflow: visible !important;
+    max-height: none !important;
+    height: auto !important;
+  }
+
+  /* 5. Make printable documents full width and formatted for A4 print */
   .printable-document,
   .printable-area,
   #document-to-print,
@@ -122,17 +127,6 @@ body,
     border: none !important;
     border-radius: 0 !important;
     overflow: visible !important;
-  }
-
-  /* Ensure all internal contents inside printable elements are visible */
-  .printable-document *,
-  .printable-area *,
-  #document-to-print *,
-  #cetak-profil-area *,
-  #printable-kurikulum-doc *,
-  #printable-student-cards * {
-    visibility: visible !important;
-    opacity: 1 !important;
   }
 
   /* Preserve colors and backgrounds accurately */

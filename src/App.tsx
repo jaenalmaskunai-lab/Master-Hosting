@@ -805,7 +805,7 @@ export default function App() {
         />
 
         {/* Main Content Area */}
-        <div className="flex-1 min-h-0 flex flex-col overflow-hidden relative bg-slate-50 text-slate-800">
+        <div className={`flex-1 min-h-0 flex flex-col overflow-hidden relative bg-slate-50 text-slate-800 ${selectedModule || selectedMapelModal || showLiteracyModal || showMadrasahModal ? 'print:hidden' : ''}`}>
           {/* TAB 1: MODUL SAYA (Home Dashboard) */}
           {activeTab === 'my-modules' && (
             <div className="flex-1 overflow-y-auto p-4 space-y-4">
@@ -1521,7 +1521,7 @@ export default function App() {
         {/* Floating Literacy & Curriculum Reference Quick Button */}
         <button
           onClick={() => setShowLiteracyModal(true)}
-          className="fixed bottom-20 right-4 z-40 bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 hover:from-emerald-500 hover:to-teal-500 text-white p-3 sm:px-4 sm:py-2.5 rounded-full shadow-2xl flex items-center space-x-2 border border-emerald-300/40 font-extrabold text-xs transition-all duration-300 hover:scale-105 active:scale-95 group"
+          className="fixed bottom-20 right-4 z-40 bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 hover:from-emerald-500 hover:to-teal-500 text-white p-3 sm:px-4 sm:py-2.5 rounded-full shadow-2xl flex items-center space-x-2 border border-emerald-300/40 font-extrabold text-xs transition-all duration-300 hover:scale-105 active:scale-95 group print:hidden"
           title="Buka Referensi Kurikulum Merdeka & KBC"
         >
           <div className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center shrink-0 border border-white/30">
